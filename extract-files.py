@@ -50,8 +50,6 @@ lib_fixups: lib_fixups_user_type = {
 blob_fixups: blob_fixups_user_type = {
     'odm/lib64/liboemcrypto.so': blob_fixup()
         .replace_needed('libdisplayconfig.qti.so', 'libdisplayconfig.stock.so'),
-    'vendor/bin/trusteduilistener': blob_fixup()
-        .replace_needed('libdisplayconfig.qti.so', 'libdisplayconfig.stock.so'),
     'vendor/lib64/libTrustedUITZ.so': blob_fixup()
         .replace_needed('libdisplayconfig.qti.so', 'libdisplayconfig.stock.so'),
     'vendor/lib64/libTrustedUIVM.so': blob_fixup()
