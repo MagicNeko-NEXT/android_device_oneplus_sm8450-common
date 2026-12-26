@@ -1256,8 +1256,6 @@ vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so|ffe14c71f2e114307d2b276047
 
 # Trusted User Interface
 vendor/bin/hw/vendor.qti.hardware.trustedui@1.0-service-qti|04dc55b4d9e3b1cc8dffe294388bfed2a7c44aaf
-vendor/bin/trusteduilistener|b45d9e0af3b563bd43be7ab772f766d90ea82594|93520ce89f36342be3fb78443ef8c46791eda2fd
-vendor/etc/init/trusteduilistener.rc|1c350bd3272c728c2c28352d52d61f1ca43c2917
 vendor/etc/init/vendor.qti.hardware.trustedui@1.0-service-qti.rc|5e28453fdf335cb6d99e77f61b214527923897a3
 vendor/lib64/libTouchInputVM.so|8c894f1e29be594ae8112607fffee62cd4e45e07
 vendor/lib64/libTrustedInput.so|1c10b0f2822b40ca5c89793fa18a08c1883cf420
