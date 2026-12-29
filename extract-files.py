@@ -52,6 +52,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libdisplayconfig.qti.so', 'libdisplayconfig.stock.so'),
     'vendor/lib64/libTrustedUITZ.so': blob_fixup()
         .replace_needed('libdisplayconfig.qti.so', 'libdisplayconfig.stock.so'),
+    'vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so': blob_fixup()
+        .replace_needed('libchrome.so', 'libchrome-v37.so'),
     'vendor/lib64/libTrustedUIVM.so': blob_fixup()
         .replace_needed('libdisplayconfig.qti.so', 'libdisplayconfig.stock.so'),
     'vendor/lib64/libops.so': blob_fixup()
@@ -75,7 +77,7 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/lib64/libwfdnative.so': blob_fixup()
         .add_needed('libinput_shim.so'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
-        .replace_needed('android.media.audio.common.types-V2-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
+        .replace_needed('android.media.audio.common.types-V2-cpp.so', 'android.media.audio.common.types-V6-cpp.so'),
     'odm/bin/hw/vendor.oplus.hardware.charger-V6-service': blob_fixup()
         .add_needed('libbase_shim.so')
         .replace_needed('vendor.oplus.hardware.osense.client-V1-ndk_platform.so', 'vendor.oplus.hardware.osense.client-V1-ndk.so'),
