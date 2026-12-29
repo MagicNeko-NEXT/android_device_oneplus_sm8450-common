@@ -1,15 +1,12 @@
-# USB on Linux 6.6. The QTI USB gadget HAL is not used yet (vendor.usb.use_gadget_hal=0),
-# so create the configfs gadget here. system/core/rootdir/init.usb.configfs.rc then
-# binds the functions that sys.usb.config asks for.
+# USB on Linux 6.6 using the QTI USB Gadget AIDL HAL (vendor.usb.use_gadget_hal=1,
+# sys.usb.configfs=2). Do not bind UDC or os_desc here so gadget-service.qti can
+# switch USB functions cleanly without racing init.usb.configfs.rc.
 #
-# The dwc3 controller is kept in peripheral mode until the role switch works on 6.6.
-
-on early-init
-    wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode 1
-    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode peripheral
+# dwc3_0 runs in dr_mode = "otg" in devicetree; do not force peripheral mode here.
 
 on init
-    setprop sys.usb.configfs 1
+    setprop vendor.usb.use_gadget_hal 1
+    setprop sys.usb.configfs 2
     setprop sys.usb.controller a600000.dwc3
     setprop vendor.usb.controller a600000.dwc3
     mount configfs none /config
@@ -28,21 +25,6 @@ on init
     mkdir /config/usb_gadget/g1/configs/b.1 0770 system usb
     mkdir /config/usb_gadget/g1/configs/b.1/strings/0x409 0770 system usb
     write /config/usb_gadget/g1/configs/b.1/MaxPower 900
-    symlink /config/usb_gadget/g1/configs/b.1 /config/usb_gadget/g1/os_desc/b.1
     mkdir /dev/usb-ffs 0775 shell system
     mkdir /dev/usb-ffs/adb 0770 shell system
     mount functionfs adb /dev/usb-ffs/adb uid=2000,gid=1000,rmode=0770,fmode=0660
-
-on early-boot
-    wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode 2
-    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode peripheral
-
-on boot
-    wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode 2
-    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode peripheral
-
-# The UDC only exists once the dwc3 modules are loaded, which can be after adbd
-# already opened its functionfs endpoints. Bind again once it is there.
-on property:vendor.all.modules.ready=1 && property:sys.usb.ffs.ready=1 && property:sys.usb.config=adb
-    wait /sys/class/udc/${sys.usb.controller} 5
-    write /config/usb_gadget/g1/UDC ${sys.usb.controller}
