@@ -62,6 +62,19 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libdisplayconfig.qti.so', 'libdisplayconfig.stock.so'),
     'vendor/lib64/libqti-perfd.so': blob_fixup()
         .replace_needed('libdisplayconfig.qti.so', 'libdisplayconfig.stock.so'),
+    'vendor/etc/perf/perfboostsconfig.xml': blob_fixup()
+        .regex_replace(
+            r'(Id="0x00001081" Type="1" )Enable="false"( Timeout="2000" Target="taro,cape,ukee")',
+            r'\1Enable="true"\2',
+        )
+        .regex_replace(
+            r'(Id="0x00001080" Type="1" )Enable="false"( Target="taro,cape,ukee")',
+            r'\1Enable="true"\2',
+        )
+        .regex_replace(
+            r'(Id="0x00001080" Type="4" )Enable="false"( Timeout="80" Target="taro,cape,ukee")',
+            r'\1Enable="true"\2',
+        ),
     'vendor/lib64/libvendorscenariopoweroptfeature.so': blob_fixup()
         .replace_needed('libdisplayconfig.qti.so', 'libdisplayconfig.stock.so'),
     'vendor/lib64/libvideooptfeature.so': blob_fixup()

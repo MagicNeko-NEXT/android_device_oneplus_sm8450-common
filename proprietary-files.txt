@@ -794,7 +794,7 @@ vendor/etc/init/vendor.qti.hardware.perf-hal-service.rc|3a399b83162e776f9737cb14
 vendor/etc/perf/avcsysnodesconfigs.xml|086837aca168c81ace587d612ba0787c1d4e7dac
 vendor/etc/perf/commonresourceconfigs.xml|70f678c8e1a81be6251b384eef998a0aaa911dbd
 vendor/etc/perf/commonsysnodesconfigs.xml|31e331d17ce07f265c36c085fc10b640343ab34c
-vendor/etc/perf/perfboostsconfig.xml|f8b66a5b78c0954349136aa667c79b337376e51a
+vendor/etc/perf/perfboostsconfig.xml|f8b66a5b78c0954349136aa667c79b337376e51a|80ace5b1bfe65f1d4b5eeb26639d577d1d9a1fd0
 vendor/etc/perf/perfconfigstore.xml|481bf882cabdc4fcd0fb94af85b4d2ec9ba2ba56
 vendor/etc/perf/targetconfig.xml|4593af0355cb75b8d2d22470519a8d3f0ec08d35
 vendor/etc/perf/targetresourceconfigs.xml|84819c7bca28c6c3f9560f327bc7af1f29f194a3
