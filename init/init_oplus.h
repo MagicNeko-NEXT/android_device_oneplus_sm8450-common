@@ -9,7 +9,7 @@
 
 constexpr const char* RO_PROP_SOURCES[] = {
         nullptr, "product.", "product_services.", "odm.", "vendor.",
-        "system.", "system_ext.", "bootimage.",
+        "vendor_dlkm.", "system.", "system_ext.", "bootimage.",
 };
 
 struct OplusVariant {
