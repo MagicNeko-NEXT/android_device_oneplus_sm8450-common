@@ -3,6 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include <cstdlib>
+#include <cstring>
+#include <string>
+
 #include <android-base/logging.h>
 #include <android-base/properties.h>
 
@@ -25,7 +29,7 @@ void OverrideProperty(char const prop[], char const value[]) {
         __system_property_add(prop, strlen(prop), value, strlen(value));
 }
 
-void load_props(int i) {
+void load_props(const OplusVariant& v) {
     const auto OverrideRoProperty = [](const char* source, const char* prop, const char* value,
                                        bool product) {
         std::string PropertyName = "ro.";
@@ -39,11 +43,25 @@ void load_props(int i) {
     };
 
     for (const auto& source : RO_PROP_SOURCES) {
-        OverrideRoProperty(source, "model", MODELS[i], true);
-        OverrideRoProperty(source, "name", MODELS[i], true);
-        OverrideRoProperty(source, "fingerprint", BUILD_FINGERPRINT[i], false);
+        OverrideRoProperty(source, "model", v.model, true);
+        OverrideRoProperty(source, "name", v.model, true);
+        OverrideRoProperty(source, "device", v.device, true);
+        OverrideRoProperty(source, "marketname", v.marketname, true);
+        OverrideRoProperty(source, "fingerprint", v.fingerprint, false);
     }
-    OverrideRoProperty(nullptr, "product", MODELS[i], false);
+    OverrideRoProperty(nullptr, "product", v.model, false);
+    OverrideProperty("ro.vendor.oplus.market.name", v.marketname);
+    OverrideProperty("ro.vendor.oplus.market.enname", v.marketname);
+    OverrideProperty("bluetooth.device.default_name", v.marketname);
+    OverrideProperty("vendor.usb.product_string", v.marketname);
+}
+
+static long parse_boot_int(const char* prop) {
+    std::string val = GetProperty(prop, "0");
+    if (val.empty()) return 0;
+    char* end = nullptr;
+    long parsed = std::strtol(val.c_str(), &end, 10);
+    return (end != val.c_str() && *end == '\0') ? parsed : 0;
 }
 
 /*
@@ -52,8 +70,8 @@ void load_props(int i) {
  * after the original property has been set.
  */
 void vendor_load_properties() {
-    auto prjname = std::stoi(GetProperty("ro.boot.prjname", "0"));
-    auto region = std::stoi(GetProperty("ro.boot.hw_region_id", "0"));
+    auto prjname = parse_boot_int("ro.boot.prjname");
+    auto region = parse_boot_int("ro.boot.hw_region_id");
 
     switch (prjname) {
         // udon
@@ -61,12 +79,14 @@ void vendor_load_properties() {
             OverrideProperty("ro.product.product.model", "CPH2487");
             break;
         // ovaltine
-        case 21841:  // CN - ACE Pro
-            load_props(4);
+        case 21841:  // CN - Ace Pro
+            load_props(OVALTINE_VARIANTS[4]);
             break;
-        case 21842:  // IN / EEA / NA - 10T
-            load_props(region - 1);
+        case 21842: {  // IN / EU / NA / TMO - 10T
+            size_t idx = (region >= 1 && region <= 4) ? static_cast<size_t>(region - 1) : 1;
+            load_props(OVALTINE_VARIANTS[idx]);
             break;
+        }
         default:
             LOG(ERROR) << "Unexpected project name: " << prjname;
     }
