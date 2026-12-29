@@ -54,3 +54,6 @@ on property:dev.mnt.blk.firmware=*
 
 on property:init.svc.fastbootd=running
     umount /firmware
+
+on property:sys.usb.state=adb
+    exec u:r:recovery:s0 -- /system/bin/sh -c "/system/bin/dmesg > /tmp/dmesg.txt 2>&1; /system/bin/chmod 0644 /tmp/dmesg.txt /tmp/recovery.log"

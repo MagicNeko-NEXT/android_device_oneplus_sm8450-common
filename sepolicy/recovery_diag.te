@@ -1,0 +1,4 @@
+recovery_only(`
+    allow shell tmpfs:dir r_dir_perms;
+    allow shell tmpfs:file r_file_perms;
+')

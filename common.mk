@@ -53,6 +53,9 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     service.adb.root=1
 endif
 
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.adb.secure.recovery=0
+
 # IFAA
 PRODUCT_PACKAGES += \
     IFAAService
