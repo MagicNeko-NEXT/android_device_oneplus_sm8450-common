@@ -6,13 +6,20 @@ allow vendor_hal_usb_qti sysfs_udc:dir r_dir_perms;
 # Dart/Flutter VM reads /proc/sys/vm/max_map_count
 allow untrusted_app proc_max_map_count:file r_file_perms;
 
+# Allow health HAL to read vendor SoC name property
+get_prop(hal_health_default, vendor_soc_name_prop)
+
 # post_boot kswapd/kcompactd lookup & scripts
 dontaudit vendor_qti_init_shell domain:dir { getattr search };
 dontaudit vendor_qti_init_shell domain:file r_file_perms;
 dontaudit vendor_qti_init_shell proc_pid_max:file r_file_perms;
 dontaudit vendor_qti_init_shell self:capability sys_ptrace;
 dontaudit vendor_qti_init_shell firmware_file:filesystem getattr;
+dontaudit vendor_qti_init_shell bt_firmware_file:filesystem getattr;
 dontaudit vendor_qti_init_shell metadata_file:dir getattr;
+dontaudit vendor_qti_init_shell mirror_data_file:dir { getattr search };
+dontaudit vendor_qti_init_shell linkerconfig_file:dir getattr;
+dontaudit vendor_qti_init_shell shell_data_file:dir getattr;
 dontaudit vendor_qti_init_shell mnt_user_file:dir getattr;
 dontaudit vendor_qti_init_shell system_userdir_file:dir { getattr search };
 dontaudit vendor_qti_init_shell system_data_file:dir getattr;
@@ -30,3 +37,5 @@ dontaudit priv_app_36 proc_version:file { open getattr };
 dontaudit priv_app_all device:dir open;
 dontaudit { system_server system_app untrusted_app } vendor_default_prop:file r_file_perms;
 dontaudit vendor_location_xtra_daemon vendor_sysfs_soc_sensitive:file r_file_perms;
+dontaudit { vendor_hal_gnss_qti vendor_location_xtra_daemon } cgroup_v2:file r_file_perms;
+dontaudit vendor_qcc_app vendor_sysfs_soc_sensitive:file r_file_perms;
