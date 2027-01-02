@@ -99,6 +99,9 @@ on post-fs-data
     # Enable WLAN cold boot calibration
     write /sys/kernel/cnss/fs_ready 1
     write /sys/devices/platform/soc/b0000000.qcom,cnss-qca6490/fs_ready 1
+    # Enable WLAN subsystem self-recovery
+    write /sys/kernel/cnss/recovery 1
+    write /sys/devices/platform/soc/b0000000.qcom,cnss-qca6490/recovery 1
 
 on early-boot
     start vendor.sensors
