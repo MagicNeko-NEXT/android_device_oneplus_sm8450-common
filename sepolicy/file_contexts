@@ -20,3 +20,5 @@
 # Mutualex daemon (dropped from sm8750 sepolicy_vndr)
 /(vendor|system/vendor)/bin/mutualex    u:object_r:vendor_mutualex_exec:s0
 
+# Device copy of the QTI thermal HAL
+/vendor/bin/hw/android\.hardware\.thermal-service\.oplus    u:object_r:hal_thermal_default_exec:s0
