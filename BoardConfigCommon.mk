@@ -87,8 +87,6 @@ TARGET_KERNEL_ADDITIONAL_FLAGS += LOCALVERSION=
 # UFS sometimes stays deferred until the deferred probe timeout fires, and the
 # default 10s ends after first stage init has already given up on the partitions.
 BOARD_KERNEL_CMDLINE += deferred_probe_timeout=2
-# Keep the bootloader display clocks and power domains on until msm_drm takes over.
-BOARD_KERNEL_CMDLINE += clk_ignore_unused pd_ignore_unused
 
 # Kernel modules
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules.vendor_blocklist.msm.waipio
